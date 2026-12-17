@@ -60,7 +60,7 @@ function render(){
  $('#count').textContent=(i+1)+' of '+P.length;
  $('#bar').innerHTML=P.map((_,n)=>'<button aria-label="Page '+(n+1)+'" class="'+(n<=i?'on':'')+'" data-n="'+n+'"></button>').join('');
  let h='<div class="eyebrow">'+p.eyebrow+'</div><h2>'+p.title+'</h2>';
- if(i===0)h+='<div class="card"><label>Your name<input id="nm" value="'+esc(S.name)+'"></label></div>';
+ if(i===0)h+='<div class="card"><label>Your first and last name<input id="nm" value="'+esc(S.name)+'"></label></div>';
  if(i===0)h+='<div class="fb">Want a darker screen? Use the <b>Switch to dark mode</b> button at the top of the page.</div>';
  h+=p.html;
  (p.qs||[]).forEach((q,k)=>{const c=S.done[i+'-'+k],done=c!==undefined;
@@ -95,7 +95,7 @@ function pdf(){
  P.forEach((p,i)=>{if(p.verdict)return;if(p.qs&&p.qs.length)b+='<p><b>'+p.title+':</b> '+right(i)+' of '+p.qs.length+' correct</p>';
   (p.writes||[]).forEach(w=>{b+=ans(w);});});
  const x=window.open('','_blank');if(!x){$('#miss').textContent='Your browser blocked the new window. Allow pop-ups and try again.';return;}
- x.document.write('<title>'+TITLE+'</title><style>body{font-family:Arial;max-width:720px;margin:24px auto;font-size:13px;line-height:1.55}h1{color:#1B2A4A;border-bottom:3px solid #E87722}h3{font-size:13px;margin-bottom:4px}.a{border-left:4px solid #1B2A4A;background:#f6f7f9;padding:8px 12px;white-space:pre-wrap}table{border-collapse:collapse;width:100%;margin-top:16px}td,th{border:1px solid #999;padding:7px 10px;text-align:left}</style>'+b);
+ const fn=(S.name||'Student').trim().split(/\s+/).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('').replace(/[^A-Za-z0-9-]/g,'')+'_ParadigmsAtWork';x.document.write('<title>'+fn+'</title><style>body{font-family:Arial;max-width:720px;margin:24px auto;font-size:13px;line-height:1.55}h1{color:#1B2A4A;border-bottom:3px solid #E87722}h3{font-size:13px;margin-bottom:4px}.a{border-left:4px solid #1B2A4A;background:#f6f7f9;padding:8px 12px;white-space:pre-wrap}table{border-collapse:collapse;width:100%;margin-top:16px}td,th{border:1px solid #999;padding:7px 10px;text-align:left}</style>'+b);
  x.document.close();setTimeout(()=>x.print(),400);
 }
 render();

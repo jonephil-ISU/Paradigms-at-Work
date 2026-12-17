@@ -63,7 +63,7 @@ function render(){
  $('#count').textContent=(i+1)+' of '+P.length;
  $('#bar').innerHTML=P.map((_,n)=>'<button aria-label="Page '+(n+1)+'" class="'+(n<=i?'on':'')+'" data-n="'+n+'"></button>').join('');
  let h='<div class="eyebrow">'+p.eyebrow+'</div><h2>'+p.title+'</h2>';
- if(i===0)h+='<div class="card"><label>Your name<input id="nm" value="'+esc(S.name)+'"></label></div>';
+ if(i===0)h+='<div class="card"><label>Your first and last name<input id="nm" value="'+esc(S.name)+'"></label></div>';
  if(i===0)h+='<div class="fb">Want a darker screen? Use the <b>Switch to dark mode</b> button at the top of the page.</div>';
  h+=p.html;
  (p.qs||[]).forEach((q,k)=>{const c=S.done[i+'-'+k],done=c!==undefined;
@@ -95,7 +95,7 @@ function pdf(){
  let b='<h1>'+TITLE+': Speaking Outline</h1><p>'+esc(S.name)+' | '+new Date().toLocaleDateString()+'</p><p class="rm">Up to 5 minutes. Big picture only. Talk from these notes. <b><u>Do not read them word for word.</u></b></p>'+outline('sec');
  b+='<div class="sc"><b>'+scoreLine()+'</b><br>'+P.map((p,i)=>p.qs&&p.qs.length?p.title+': '+right(i)+' of '+p.qs.length+' correct':'').filter(Boolean).join(' | ')+'</div>';
  const x=window.open('','_blank');if(!x){$('#miss').textContent='Your browser blocked the new window. Allow pop-ups and try again.';return;}
- x.document.write('<title>'+TITLE+'</title><style>body{font-family:Arial;max-width:720px;margin:24px auto;font-size:15px;line-height:1.5}h1{color:#1B2A4A;border-bottom:3px solid #E87722;font-size:22px}.rm{font-size:14px}.sec{border-left:5px solid #1B2A4A;background:#f6f7f9;padding:6px 14px;margin:14px 0;page-break-inside:avoid}.sec h3{margin:6px 0;font-size:17px;color:#1B2A4A}.tm{font-weight:normal;color:#555a66;font-size:14px}.sec li{margin:5px 0;font-size:16px}.sc{margin-top:22px;border-top:1px solid #999;padding-top:8px;font-size:11px;color:#555a66}</style>'+b);
+ const fn=(S.name||'Student').trim().split(/\s+/).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('').replace(/[^A-Za-z0-9-]/g,'')+'_QuickTakeActivity';x.document.write('<title>'+fn+'</title><style>body{font-family:Arial;max-width:720px;margin:24px auto;font-size:15px;line-height:1.5}h1{color:#1B2A4A;border-bottom:3px solid #E87722;font-size:22px}.rm{font-size:14px}.sec{border-left:5px solid #1B2A4A;background:#f6f7f9;padding:6px 14px;margin:14px 0;page-break-inside:avoid}.sec h3{margin:6px 0;font-size:17px;color:#1B2A4A}.tm{font-weight:normal;color:#555a66;font-size:14px}.sec li{margin:5px 0;font-size:16px}.sc{margin-top:22px;border-top:1px solid #999;padding-top:8px;font-size:11px;color:#555a66}</style>'+b);
  x.document.close();setTimeout(()=>x.print(),400);
 }
 render();
